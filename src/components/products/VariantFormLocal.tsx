@@ -37,12 +37,6 @@ export default function VariantFormLocal({ variant, onChange, onRemove, nameErro
   const set = (key: keyof LocalVariant, val: string) =>
     onChange({ ...variant, [key]: val })
 
-  const addSize = () =>
-    onChange({
-      ...variant,
-      sizes: [...variant.sizes, { tempId: crypto.randomUUID(), size: '', stockQuantity: 0 }],
-    })
-
   const updateSize = (tempId: string, key: keyof LocalSize, val: string | number) =>
     onChange({
       ...variant,

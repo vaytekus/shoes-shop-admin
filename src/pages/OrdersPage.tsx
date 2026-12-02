@@ -19,6 +19,7 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
   Shipped: 'Відправлено',
   Delivered: 'Доставлено',
   Cancelled: 'Скасовано',
+  Returned: 'Повернено',
 }
 
 const STATUS_CLASS: Record<OrderStatus, string> = {
@@ -27,6 +28,7 @@ const STATUS_CLASS: Record<OrderStatus, string> = {
   Shipped: 'bg-purple-100 text-purple-800 border border-purple-200',
   Delivered: 'bg-green-100 text-green-800 border border-green-200',
   Cancelled: 'bg-red-100 text-red-800 border border-red-200',
+  Returned: 'bg-gray-100 text-gray-800 border border-gray-200',
 }
 
 const PAGE_SIZE = 20

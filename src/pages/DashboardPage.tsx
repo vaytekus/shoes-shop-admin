@@ -24,6 +24,7 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
   Shipped: 'Відправлені',
   Delivered: 'Доставлені',
   Cancelled: 'Скасовані',
+  Returned: 'Повернені',
 }
 
 const STATUS_VARIANT: Record<OrderStatus, 'default' | 'secondary' | 'outline' | 'destructive'> = {
@@ -32,6 +33,7 @@ const STATUS_VARIANT: Record<OrderStatus, 'default' | 'secondary' | 'outline' | 
   Shipped: 'secondary',
   Delivered: 'outline',
   Cancelled: 'destructive',
+  Returned: 'outline',
 }
 
 export default function DashboardPage() {
