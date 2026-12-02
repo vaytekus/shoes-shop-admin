@@ -9,6 +9,7 @@ on:
       - 'package.json'
       - 'vite.config.ts'
       - 'Dockerfile'
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -31,12 +32,22 @@ jobs:
           push: true
           tags: ghcr.io/vaytekus/shoes-admin:latest
 
-      - uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          script: |
-            cd ~/shoes-shop-deploy
-            docker compose pull shoes-admin
-            docker compose up -d shoes-admin
+      - name: Install cloudflared
+        run: |
+          curl -L https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -o cloudflared
+          chmod +x cloudflared
+          sudo mv cloudflared /usr/local/bin
+
+      - name: Deploy via SSH
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh -o StrictHostKeyChecking=no \
+          -o ProxyCommand="cloudflared access ssh --hostname ${{ secrets.SERVER_HOST }} --service-token-id $CF_ACCESS_CLIENT_ID --service-token-secret $CF_ACCESS_CLIENT_SECRET" \
+          -i ~/.ssh/deploy_key \
+          ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} \
+          "cd ~/shoes-shop-deploy && docker compose pull shoes-admin && docker compose up -d shoes-admin"
