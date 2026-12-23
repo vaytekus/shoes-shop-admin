@@ -105,6 +105,21 @@ export interface Order {
   items: OrderItem[]
 }
 
+export interface ProcessingPreset {
+  id: string
+  name: string
+  engineType: string
+  settings: string
+}
+
+export interface ImageProcessingItem {
+  url: string
+  cropX?: number
+  cropY?: number
+  cropWidth?: number
+  cropHeight?: number
+}
+
 export type ReviewStatus = 'Pending' | 'Approved' | 'Rejected'
 
 export interface AdminReview {

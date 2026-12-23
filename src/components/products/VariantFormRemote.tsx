@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
-import { Trash2 } from 'lucide-react'
+import { Trash2, Wand2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import DeleteDialog from '@/components/ui/delete-dialog'
 import ImageDropzone from './ImageDropzone'
+import ImageProcessingDialog from './ImageProcessingDialog'
 import SizeRangeGenerator from './SizeRangeGenerator'
 import type { ProductVariant } from '@/types'
 import { deleteVariant, uploadImages, reorderImages, deleteImages, addSize, updateSize, deleteSize, setPrimaryVariant } from '@/api/productsApi'
@@ -32,6 +33,7 @@ export default function VariantFormRemote({ productId, variant, onDeleted, onRef
   const [sku, setSku] = useState(variant.sku ?? '')
   const [colorName, setColorName] = useState(variant.colorName ?? '')
   const [colorHex, setColorHex] = useState(variant.colorHex ?? '')
+  const [processOpen, setProcessOpen] = useState(false)
 
   useEffect(() => {
     onFieldsChange(variant.id, { name, sku, colorName, colorHex })
@@ -169,7 +171,15 @@ export default function VariantFormRemote({ productId, variant, onDeleted, onRef
       </div>
 
       <div className="space-y-1.5">
-        <Label>Фото</Label>
+        <div className="flex items-center justify-between">
+          <Label>Фото</Label>
+          {variant.imageUrls.length > 0 && (
+            <Button type="button" variant="outline" size="sm" onClick={() => setProcessOpen(true)}>
+              <Wand2 size={13} className="mr-1" />
+              Обробити фото
+            </Button>
+          )}
+        </div>
         <ImageDropzone
           existingUrls={variant.imageUrls}
           onDrop={handleDrop}
@@ -177,6 +187,15 @@ export default function VariantFormRemote({ productId, variant, onDeleted, onRef
           onDeleteExisting={handleDeleteExisting}
         />
       </div>
+
+      <ImageProcessingDialog
+        open={processOpen}
+        onClose={() => setProcessOpen(false)}
+        productId={productId}
+        variantId={variant.id}
+        imageUrls={variant.imageUrls}
+        onProcessed={onRefresh}
+      />
     </div>
   )
 }

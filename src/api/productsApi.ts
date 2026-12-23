@@ -1,5 +1,5 @@
 import client from './client'
-import type { Product, PagedResult } from '@/types'
+import type { Product, PagedResult, ProcessingPreset, ImageProcessingItem } from '@/types'
 
 export const getProducts = (page = 1, pageSize = 20, categoryId?: string) => {
   const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) })
@@ -65,3 +65,17 @@ export const reorderVariants = (productId: string, variantIds: string[]) =>
 
 export const setPrimaryVariant = (productId: string, variantId: string) =>
   client.put(`/products/${productId}/variants/${variantId}/set-primary`)
+
+export const getPresets = () =>
+  client.get<ProcessingPreset[]>('/products/presets')
+
+export const processImages = (
+  productId: string,
+  variantId: string,
+  presetId: string,
+  images: ImageProcessingItem[]
+) =>
+  client.post<{ urls: string[] }>(
+    `/products/${productId}/variants/${variantId}/images/process`,
+    { presetId, images }
+  )
